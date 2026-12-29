@@ -1,7 +1,7 @@
 // Giữ cả ứng dụng trên máy để mở được khi mất mạng.
 // Mỗi lần sửa ứng dụng thì đổi số BAN, máy của bé sẽ tự lấy bản mới.
 "use strict";
-const BAN = "bhta-1";
+const BAN = "bhta-2";
 const TEP = ["./", "app.webmanifest", "cai-dat.js", "icon-180.png", "icon-192.png", "icon-512.png"];
 const CHU = "https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap";
 
@@ -14,7 +14,7 @@ async function layChu(kho) {
 }
 self.addEventListener("install", e => e.waitUntil((async () => {
   const kho = await caches.open(BAN);
-  await kho.addAll(TEP.map(x => new Request(x, { cache: "reload" })));
+  await kho.addAll(TEP.map(x => new Request(x, { cache: "no-cache" })));
   await layChu(kho).catch(() => {});
   await self.skipWaiting();
 })()));
